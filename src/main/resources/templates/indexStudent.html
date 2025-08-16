@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Document</title>
+	<style>
+		* {
+			padding: 0;
+			margin: 0;
+			box-sizing: border-box;
+		}
+
+		table,
+		tr,
+		th,
+		td {
+			border: 1px solid black;
+			border-collapse: collapse;
+		}
+
+		table {
+			width: 100%;
+		}
+
+		thead {
+			background-color: gray;
+			color: white;
+			font-size: 11px;
+		}
+
+		.header {
+			display: flex;
+			text-align: center;
+			background-color: #f79520;
+			margin-bottom: 20px;
+		}
+
+		.header div:nth-child(2) {
+			flex-grow: 1;
+			font-size: 8px;
+			font-weight: normal;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="header">
+		<div>
+			<img src="" alt="logo" />
+		</div>
+		<div>
+			<h1>STUDENT REPORT</h1>
+		</div>
+	</div>
+	<table>
+		<thead>
+			<tr>
+				<th>id</th>
+				<th>name</th>
+				<th>mobno</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="data: ${customersList}">
+				<td th:text="${data.id}"></td>
+				<td th:text="${data.name}"></td>
+				<td th:text="${data.mobileNumber}"></td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>

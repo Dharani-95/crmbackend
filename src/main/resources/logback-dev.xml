@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration debug="true">
+	<property name="HOME_LOG" value="C:/dev/logs/crm" />
+	<property name="LOG_FILE_NAME_ALL" value="crm" />
+	<appender name="SIFTER"
+		class="ch.qos.logback.classic.sift.SiftingAppender">
+		<discriminator>
+			<key>dev</key>
+			<defaultValue>ALL</defaultValue>
+		</discriminator>
+		<sift>
+			<appender name="FILE-${LOG_FILE_NAME_ALL}"
+				class="ch.qos.logback.core.FileAppender">
+				<file>${HOME_LOG}/${LOG_FILE_NAME_ALL}.log</file>
+				<encoder>
+					<pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36}
+						-%msg%n</pattern>
+				</encoder>
+				<rollingPolicy
+					class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+					<fileNamePattern>
+						${HOME_LOG}/archived/${LOG_FILE_NAME_ALL}-%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+					<maxFileSize>500MB</maxFileSize>
+				</rollingPolicy>
+			</appender>
+		</sift>
+
+	</appender>
+
+<appender name="Console" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{dd-MM-yyyy HH:mm:ss.SSS} --- %magenta([%thread]) %highlight(%-5level) --- %green([%logger.%M]) - %msg%n</pattern>
+        </encoder>
+    </appender>
+    
+    <root level="INFO">
+        <appender-ref ref="Console" />
+    </root>   
+
+	<logger name="org.abytz.ams" level="trace" additivity="false">
+		<appender-ref ref="SIFTER" />
+		<appender-ref ref="Console" />
+	</logger>
+
+</configuration>

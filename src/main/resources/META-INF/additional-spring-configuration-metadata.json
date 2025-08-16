@@ -1,0 +1,62 @@
+{"properties": [
+  {
+    "name": "security.jwt.expiration-time",
+    "type": "java.lang.String",
+    "description": "A description for 'security.jwt.expiration-time'"
+  },
+  {
+    "name": "security.jwt.secret-key",
+    "type": "java.lang.String",
+    "description": "A description for 'security.jwt.secret-key'"
+  },
+  {
+    "name": "redirection.port",
+    "type": "java.lang.String",
+    "description": "A description for 'redirection.port'"
+  },
+  {
+    "name": "rzp_key_id",
+    "type": "java.lang.String",
+    "description": "A description for 'rzp_key_id'"
+  },
+  {
+    "name": "email.to",
+    "type": "java.lang.String",
+    "description": "A description for 'email.to'"
+  },
+  {
+    "name": "email.from",
+    "type": "java.lang.String",
+    "description": "A description for 'email.from'"
+  },
+  {
+    "name": "server.tomcat.min-spare-threads",
+    "type": "java.lang.String",
+    "description": "A description for 'server.tomcat.min-spare-threads'"
+  },
+  {
+    "name": "server.tomcat.max-threads",
+    "type": "java.lang.String",
+    "description": "A description for 'server.tomcat.max-threads'"
+  },
+  {
+    "name": "rzp_key_secret",
+    "type": "java.lang.String",
+    "description": "A description for 'rzp_key_secret'"
+  },
+  {
+    "name": "rzp_currency",
+    "type": "java.lang.String",
+    "description": "A description for 'rzp_currency'"
+  },
+  {
+    "name": "rzp_company_name",
+    "type": "java.lang.String",
+    "description": "A description for 'rzp_company_name'"
+  },
+  {
+    "name": "webhook_rzp_secret",
+    "type": "java.lang.String",
+    "description": "A description for 'webhook_rzp_secret'"
+  }
+]}

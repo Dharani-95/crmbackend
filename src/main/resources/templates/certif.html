@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Login360 certificate</title>
+	<style>
+		@page {
+			size: A4;
+			margin: 0;
+			text-align: center;
+		}
+
+		* {
+			padding: 0;
+			margin: 0;
+			box-sizing: border-box;
+		}
+
+		.overall_container {
+			width: 100%;
+			text-align: center;
+			margin-top: 200px;
+		}
+
+		.content {
+			text-align: center;
+		}
+
+		.heading_font {
+			font-weight: 300;
+			font-size: 60px;
+			transform: scale(1.15, 1);
+			font-family: Nanum Myeongjo, serif;
+			margin-bottom: 20px !important;
+		}
+
+		.paragraph_font {
+			font-size: 23px;
+			letter-spacing: 10px;
+			font-family: 'Courier New', Courier, monospace;
+			font-weight: 500;
+			color: #4C4B50;
+		}
+
+		.profile_pic {
+			width: 110px;
+			height: 130px;
+			border: 1px solid orange;
+			margin-top: 10px !important;
+		}
+
+		.imgdiv {
+			border-radius: 8px;
+			overflow: hidden;
+		}
+
+		table,
+		th,
+		td {
+			border: none;
+		}
+
+		.text-certify {
+			font-size: 20px;
+			padding-top: 20px !important;
+			color: #4C4B50;
+		}
+
+		.paragraph {
+			font-size: 15px;
+		}
+
+		.paragraph1 {
+			font-weight: normal;
+		}
+
+		.course_head {
+			font-size: 20px;
+			color: orange;
+		}
+
+		.duration_date {
+			font-size: 14px;
+			color: red;
+		}
+
+		.project {
+			font-size: 14px;
+			font-weight: bold;
+		}
+
+		.name {
+			font-size: 35px;
+			color: orange;
+			margin-top: 10px !important;
+			font-family: Nanum Myeongjo, serif;
+		}
+
+		.underline {
+			width: 200x;
+			height: 1px;
+			color: grey;
+			background-color: black;
+			text-align: center;
+		}
+
+		.line {
+			width: 100%;
+			height: 1px;
+			color: grey;
+			background-color: black;
+		}
+
+		.id-text {
+			font-size: small;
+			font-weight: bold;
+			padding-top: 5px !important;
+			color: black;
+		}
+
+		.id-number {
+			font-weight: bold;
+			color: grey;
+		}
+
+		.text-success {
+			font-size: 18px;
+			padding-top: 15px !important;
+			color: #4C4B50;
+		}
+
+		.text-tools {
+			font-size: 18px;
+			padding-top: 10px !important;
+			color: #4C4B50;
+		}
+
+		.text-coursename {
+			font-size: 25px;
+			color: orange;
+			font-weight: 700;
+			padding-top: 15px !important;
+		}
+
+		.duration-date {
+			font-weight: bold;
+		}
+
+		.course_container {
+			width: 100%;
+			height: 60px;
+			margin-top: 20px;
+			overflow: hidden;
+		}
+
+		.course_image {
+			width: fit-content;
+			height: 50px;
+		}
+
+		.signature_qr {
+			width: 100%;
+			padding-top: 30px;
+		}
+
+		.qr_code {
+			width: fit-content;
+			float: left;
+			font-size: 14px;
+			font-weight: bolder;
+
+		}
+
+		.cert {
+			font-weight: bold;
+			color: grey;
+		}
+
+		.signature {
+			width: 150px;
+			float: right;
+		}
+
+
+		.sign {
+			margin-bottom: 10px;
+			margin-top: 10px;
+			font-size: 15px;
+			color: grey;
+		}
+
+		.signimage {
+			width: 140px;
+			height: 45px;
+		}
+	</style>
+</head>
+
+	<body th:style="${bodyStyle}">
+
+	<div class="overall_container">
+		<div class="content">
+			<h1 class="heading_font">CERTIFICATE</h1>
+			<P class="paragraph_font">OF COMPLETION</P>
+
+			<table style="width:100%">
+				<tr>
+					<td class="text-certify">This is to certify that</td>
+				</tr>
+				<tr>
+					<div class="imgdiv"><img class="profile_pic" th:src="${customerProfile}" alt="picture" /></div>
+				</tr>
+				<tr>
+					<td>
+						<h1 class="name" th:text="${customer.name}">RAVI KUMAR</h1>
+					</td>
+				</tr>
+				<div style="width: 65%; margin-left: 120px;">
+					<p class="underline"></p>
+				</div>
+				<tr>
+					<td class="id-text">STUDENT ID - <span class="id-number" th:text="${courseCode}">FS</span><span
+							class="id-number" th:text="${billNo}">123</span></td>
+				</tr>
+				<tr>
+					<td class="text-success">has successfully completed the course </td>
+				</tr>
+				<tr>
+					<td class="text-coursename" th:text="${courseName}">Course name</td>
+				</tr>
+				<tr>
+					<td class="text-success">with <span class="duration-date">LOGIN360</span> during the period of
+						<span class="duration-date" th:text="${completeDate}">NOV 2024 - JAN 2025 </span> and
+					</td>
+				</tr>
+				<tr>
+					<td class=" text-success">Demonstrated proficiency with essential</td>
+				</tr>
+				<!--	<tr>
+					<td class="text-coursename">PROJECT NAME</td>
+				</tr>-->
+				<tr>
+					<td class="text-tools"><span th:text="${courseName}">Python Full stack</span> tools and successfully
+					</td>
+				</tr>
+				<tr>
+					<td class="text-tools">cleared all stages of mock interviews</td>
+				</tr>
+			</table>
+
+			<div class="course_container">
+				<div>
+					<img class="course_image" th:src="${courseProfile}" alt="course-image" />
+				</div>
+			</div>
+			<div class="signature_qr">
+				<div class="qr_code">
+					<p style="color: black;">CERTIFICATE NO - <span class="cert" th:text="${certId}">FSCODE2001</span>
+					</p>
+				</div>
+				<div class="signature">
+					<img class="signimage" th:src="${signImage}" />
+					<p class="line"></p>
+					<p class="sign">SIGNATURE</p>
+					<P style="color: grey;font-weight: bold;" th:text="${currentDate}">21 OCTOBER 2024</P>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</body>
+
+</html>
