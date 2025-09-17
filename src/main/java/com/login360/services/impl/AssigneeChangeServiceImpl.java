@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.login360.dao.AssigneeChangeRepositoryImpl;
 import com.login360.dto.AssigneeChangeDto;
 import com.login360.exception.CustomRuntimeException;
+import com.login360.model.AppUsers;
 import com.login360.model.AssigneeChange;
 import com.login360.services.AppUserServices;
 import com.login360.services.AssigneeChangeService;
@@ -58,6 +59,8 @@ public class AssigneeChangeServiceImpl implements AssigneeChangeService {
 			throw new CustomRuntimeException(ExceptionMessageUtil.ASSIGNEE_CHANGE_SAVE_FAILED);
 		}
 	}
+	
+	
 
 	@Override
 	@Transactional(readOnly = true)

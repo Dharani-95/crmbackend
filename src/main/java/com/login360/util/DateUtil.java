@@ -9,14 +9,11 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-
 import com.login360.exception.CustomRuntimeException;
-
 import lombok.experimental.UtilityClass;
 
 @UtilityClass
 public class DateUtil {
-
 	public static String currentDate() {
 		final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MMM-dd");
 		final LocalDateTime now = LocalDateTime.now();
@@ -61,6 +58,10 @@ public class DateUtil {
 	}
 
 	public static Date converStringToDate(String date) {
+		if (date != null && date.contains("Sept")) {
+	        date = date.replace("Sept", "Sep");
+	    }
+		System.out.println("date:" + date);
 		final SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MMM-dd", Locale.ENGLISH);
 		try {
 			return formatter.parse(date);
@@ -70,6 +71,9 @@ public class DateUtil {
 	}
 
 	public static String formatStringDate(String date) {
+		if (date != null && date.contains("Sept")) {
+	        date = date.replace("Sept", "Sep");
+	    }
 		final SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MMM-dd", Locale.ENGLISH);
 		try {
 			final Date fDate = formatter.parse(date);
@@ -82,6 +86,21 @@ public class DateUtil {
 	public static String formatStringDate(Date date) {
 		return new SimpleDateFormat("yyyy-MMM-dd HH:mm").format(date);
 	}
+	
+	public static String formatStringDate(String date, String inputPattern, String outputPattern) {
+	    try {
+	        SimpleDateFormat inputFormatter = new SimpleDateFormat(inputPattern, Locale.ENGLISH);
+	        Date parsedDate = inputFormatter.parse(date);
+
+	        SimpleDateFormat outputFormatter = new SimpleDateFormat(outputPattern, Locale.ENGLISH);
+	        return outputFormatter.format(parsedDate);
+
+	    } catch (ParseException e) {
+	        throw new CustomRuntimeException("Invalid date: " + date + " with inputPattern: " + inputPattern);
+	    }
+	}
+
+
 
 	public static List<LocalDate> getDatesBetween(LocalDate startDate, LocalDate endDate) {
 		final List<LocalDate> dates = new ArrayList<>();
@@ -105,5 +124,4 @@ public class DateUtil {
 		final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MMM");
 		return today.format(formatter);
 	}
-
 }

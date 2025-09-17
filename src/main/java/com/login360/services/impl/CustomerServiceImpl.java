@@ -189,6 +189,7 @@ public class CustomerServiceImpl implements CustomerService {
 							dates[0], dates[1]);
 				}
 			}
+		
 			return lisCustomers
 					.parallel().map(this::generateCustomerDetails).sorted(Comparator
 							.comparing(c -> DateUtil.converStringToDate(c.getEnquiryDate()), Comparator.reverseOrder()))
@@ -251,7 +252,10 @@ public class CustomerServiceImpl implements CustomerService {
 		customerDto.setLastFollowup(followup != null ? followup.getFcontent() : "");
 		final List<Transaction> transactions = transactionRepositoryImpl.findAllBycustomer(customers);
 		if (!transactions.isEmpty()) {
-			customerDto.setAmount(transactions.stream().mapToDouble(Transaction::getAmount).sum());
+			double totalAmount = transactions.stream().mapToDouble(Transaction::getAmount).sum();
+			customerDto.setTotalFees(customers.getCourse().getFees());
+			customerDto.setPendingFees(customerDto.getTotalFees() - totalAmount);
+			customerDto.setAmount(totalAmount);
 			customerDto.setPaymentStatus(transactions.stream().map(Transaction::getPaymentStatus).distinct()
 					.collect(Collectors.joining(", ")));
 		}

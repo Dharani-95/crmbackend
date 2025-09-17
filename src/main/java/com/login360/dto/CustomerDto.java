@@ -90,6 +90,10 @@ public class CustomerDto {
 	private String branchCode;
 
 	private String branchName;
+	
+	private double totalFees;
+	
+	private double pendingFees;
 
 	public CustomerDto(long id, String cid, String name, String mobileNumber, String enquiryDate, String priority,
 			String qualification, String department, String gender, String classType, String location, String joinDate,

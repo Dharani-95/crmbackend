@@ -24,23 +24,21 @@ public class SecurityConfiguration {
 	private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
 	public SecurityConfiguration(JwtAuthenticationFilter jwtAuthenticationFilter,
-								 AuthenticationProvider authenticationProvider) {
+			AuthenticationProvider authenticationProvider) {
 		this.authenticationProvider = authenticationProvider;
 		this.jwtAuthenticationFilter = jwtAuthenticationFilter;
 	}
 
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-		http.csrf(csrf -> csrf.disable()).cors(Customizer.withDefaults())
-				.authorizeHttpRequests(requests -> requests
-						.requestMatchers("/services", "/services/auth/**", "/login360/swagger-doc/**", "/v3/api-docs/**",
-								"/configuration/ui", "/swagger-resources/**", "/configuration/security",
-								"/swagger-ui.html", "/webjars/**", "/services/appuser/delete/**",
-								"/services/role/**", "/services/department/**", "/services/designation/**",
-								"/services/pdf/cert/**", "/image/**", "/services/img/cert/**",
-								"/actuator/health", "/actuator/metrics", "/actuator/httptrace", "/actuator/prometheus",
-								"/webhook/**", "/report/email/**", "/services/certificates/**", "/services/course/get/active")
-						.permitAll().anyRequest().authenticated())
+		http.csrf(csrf -> csrf.disable()).cors(Customizer.withDefaults()).authorizeHttpRequests(requests -> requests
+				.requestMatchers("/services", "/services/auth/**", "/login360/swagger-doc/**", "/v3/api-docs/**",
+						"/configuration/ui", "/swagger-resources/**", "/configuration/security", "/swagger-ui.html",
+						"/webjars/**", "/services/appuser/delete/**", "/services/role/**", "/services/department/**",
+						"/services/designation/**", "/services/pdf/cert/**", "/image/**", "/services/img/cert/**",
+						"/actuator/health", "/actuator/metrics", "/actuator/httptrace", "/actuator/prometheus",
+						"/webhook/**", "/report/email/**", "/services/certificates/**", "/services/course/get/active")
+				.permitAll().anyRequest().authenticated())
 				.sessionManagement(management -> management.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authenticationProvider(authenticationProvider)
 				.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
@@ -50,12 +48,13 @@ public class SecurityConfiguration {
 	@Bean
 	CorsConfigurationSource corsConfigurationSource() {
 		CorsConfiguration configuration = new CorsConfiguration();
-		configuration.setAllowedOrigins(List.of("http://localhost:5173", "https://login360.info")); // Use specific domains
+		// ❗ Use explicit origin instead of "*"
+		configuration.setAllowedOrigins(List.of("http://localhost:3030"));
 		configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-		configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Requested-With"));
-		configuration.setAllowCredentials(true); // Needed for cookies/tokens
-		configuration.setMaxAge(3600L); // Cache preflight responses
-
+		// ✅ Allow all headers
+		configuration.setAllowedHeaders(List.of("*"));
+		configuration.setAllowCredentials(true); // Required for cookies, auth headers
+		configuration.setMaxAge(3600L); // 1 hour cache for preflight
 		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 		source.registerCorsConfiguration("/**", configuration);
 		return source;
